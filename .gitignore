@@ -1,3 +1,4 @@
 .env
 penv
 node_modules
+db.sqlite3
