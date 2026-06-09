@@ -1,0 +1,10 @@
+[
+  {"model": "portal.feecategory", "pk": 1, "fields": {"name": "Departmental Fees", "base_amount": "2500.00", "charges": "0.00", "description": "2024/2025 Session"}},
+  {"model": "portal.feecategory", "pk": 2, "fields": {"name": "Pay for Plagiarism", "base_amount": "5000.00", "charges": "0.00", "description": "Plagiarism check fee"}},
+  {"model": "portal.feecategory", "pk": 3, "fields": {"name": "Pay for Certificate", "base_amount": "10000.00", "charges": "1200.00", "description": "Certificate collection"}},
+  {"model": "portal.feecategory", "pk": 4, "fields": {"name": "Pay for Transcript (Internal)", "base_amount": "3000.00", "charges": "0.00", "description": "Internal transcript"}},
+  {"model": "portal.feecategory", "pk": 5, "fields": {"name": "Pay for Transcript (External)", "base_amount": "5000.00", "charges": "500.00", "description": "External transcript"}},
+  {"model": "portal.feecategory", "pk": 6, "fields": {"name": "Pay for Verification of Result", "base_amount": "3000.00", "charges": "0.00", "description": "Result verification"}},
+  {"model": "portal.feecategory", "pk": 7, "fields": {"name": "Pay for ID Card Renewal", "base_amount": "1500.00", "charges": "0.00", "description": "ID card renewal"}},
+  {"model": "portal.feecategory", "pk": 8, "fields": {"name": "Pay for Statement of Result", "base_amount": "2000.00", "charges": "0.00", "description": "Statement of result"}}
+]
