@@ -62,6 +62,7 @@ def initiate_payment(request):
 
 @api_view(['POST'])
 @authentication_classes([])
+@permission_classes([AllowAny])
 def verify_payment(request):
     import requests as http_requests
     import os
@@ -106,7 +107,15 @@ class FeeCategoryViewSet(viewsets.ModelViewSet):
     queryset = FeeCategory.objects.all()
     serializer_class = FeeCategorySerializer
     authentication_classes = []
+
 class PaymentViewSet(viewsets.ModelViewSet):
-    queryset = Payment.objects.all()
     serializer_class = PaymentSerializer
     authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def get_queryset(self):
+        queryset = Payment.objects.all()
+        student_id = self.request.query_params.get('student')
+        if student_id:
+            queryset = queryset.filter(student__id=student_id)
+        return queryset

@@ -21,31 +21,39 @@ const MakePayment = ({ student }) => {
         fee_category_id: selected.id,
       });
 
+      if (!window.PaystackPop) {
+        setError('Paystack not loaded. Try again.');
+        setLoading(false);
+        return;
+      }
+
       const handler = window.PaystackPop.setup({
         key: import.meta.env.VITE_PAYSTACK_PUBLIC_KEY,
         email: res.data.email,
         amount: res.data.amount,
-        ref: `GSU-${Date.now()}`,
-        onClose: () => setLoading(false),
-        callback: async (response) => {
+        reference: `GSU-${Date.now()}`,
+        onClose: () => {
+          setLoading(false);
+        },
+        onSuccess: async (response) => {
           try {
             await api.post('/payment/verify/', {
               reference: response.reference,
               student_id: student.id,
               fee_category_id: selected.id,
             });
-            alert('Payment successful!');
-            setSelected(null);
-          } catch {
-            setError('Payment verified by Paystack but failed to save. Contact admin.');
-          } finally {
             setLoading(false);
+            setSelected(null);
+            alert('Payment successful! Check your receipts.');
+          } catch (err) {
+            setLoading(false);
+            setError('Payment received but failed to save. Contact admin with ref: ' + response.reference);
           }
         },
       });
       handler.openIframe();
-    } catch {
-      setError('Failed to initiate payment.');
+    } catch (err) {
+      setError('Error: ' + (err?.message || JSON.stringify(err)));
       setLoading(false);
     }
   };
@@ -74,15 +82,15 @@ const MakePayment = ({ student }) => {
           <div className="space-y-3 text-sm">
             <div className="flex justify-between">
               <span className="text-gray-500">Name</span>
-              <span className="font-medium">{student.registration_no} : {student.full_name}</span>
+              <span className="font-medium text-right max-w-[60%]">{student.registration_no} : {student.full_name}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-gray-500">Email</span>
-              <span className="font-medium">{student.email}</span>
+              <span className="font-medium text-right max-w-[60%] text-xs">{student.email}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-gray-500">Payment Type</span>
-              <span className="font-medium">{selected.name}</span>
+              <span className="font-medium text-right max-w-[60%]">{selected.name}</span>
             </div>
             <hr />
             <div className="flex justify-between">
@@ -105,7 +113,6 @@ const MakePayment = ({ student }) => {
           </div>
 
           <p className="text-xs text-red-400 mt-3">*Please ensure your email address is correct</p>
-
           {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
 
           <div className="flex gap-3 mt-6">

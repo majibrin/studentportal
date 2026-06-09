@@ -1,6 +1,23 @@
 import React, { useState } from 'react';
 import api from '../api';
 
+const Field = ({ label, name, formData, setFormData, readOnly = false, full = false }) => (
+  <div className={`flex flex-col ${full ? 'md:col-span-2' : ''}`}>
+    <label className="text-xs font-bold text-gray-400 uppercase mb-1">{label}</label>
+    <input
+      name={name}
+      value={formData[name] || ''}
+      readOnly={readOnly}
+      onChange={(e) => !readOnly && setFormData({ ...formData, [name]: e.target.value })}
+      className={`p-3 border rounded-lg text-sm min-h-[48px] ${
+        readOnly
+          ? 'bg-gray-50 text-gray-400 border-gray-200'
+          : 'border-gray-300 focus:ring-2 focus:ring-gsu-green outline-none'
+      }`}
+    />
+  </div>
+);
+
 const EditProfile = ({ student, setStudent, onCancel }) => {
   const [formData, setFormData] = useState(student);
   const [loading, setLoading] = useState(false);
@@ -20,22 +37,7 @@ const EditProfile = ({ student, setStudent, onCancel }) => {
     }
   };
 
-  const Field = ({ label, name, readOnly = false, full = false }) => (
-    <div className={`flex flex-col ${full ? 'md:col-span-2' : ''}`}>
-      <label className="text-xs font-bold text-gray-400 uppercase mb-1">{label}</label>
-      <input
-        name={name}
-        value={formData[name] || ''}
-        readOnly={readOnly}
-        onChange={(e) => !readOnly && setFormData({ ...formData, [name]: e.target.value })}
-        className={`p-3 border rounded-lg text-sm min-h-[48px] ${
-          readOnly
-            ? 'bg-gray-50 text-gray-400 border-gray-200'
-            : 'border-gray-300 focus:ring-2 focus:ring-gsu-green outline-none'
-        }`}
-      />
-    </div>
-  );
+  const f = { formData, setFormData };
 
   return (
     <div className="min-h-screen bg-gray-50 pb-8">
@@ -45,21 +47,21 @@ const EditProfile = ({ student, setStudent, onCancel }) => {
       </div>
       <div className="max-w-2xl mx-auto px-4 pt-6">
         <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Field label="Reg No" name="registration_no" readOnly />
-          <Field label="Full Name" name="full_name" readOnly />
-          <Field label="Course" name="course" readOnly />
-          <Field label="Level" name="level" />
-          <Field label="Gender" name="gender" />
-          <Field label="Marital Status" name="marital_status" />
-          <Field label="State of Origin" name="state_of_origin" />
-          <Field label="LGA" name="lga" />
-          <Field label="Date of Birth" name="dob" />
-          <Field label="Place of Birth" name="place_of_birth" />
-          <Field label="E-Mail" name="email" />
-          <Field label="GSM Number" name="gsm_number" />
-          <Field label="Home Address" name="home_address" full />
-          <Field label="Emergency Contact Name" name="emergency_contact_name" />
-          <Field label="Emergency Contact GSM" name="emergency_contact_gsm" />
+          <Field label="Reg No" name="registration_no" readOnly {...f} />
+          <Field label="Full Name" name="full_name" readOnly {...f} />
+          <Field label="Course" name="course" readOnly {...f} />
+          <Field label="Level" name="level" {...f} />
+          <Field label="Gender" name="gender" {...f} />
+          <Field label="Marital Status" name="marital_status" {...f} />
+          <Field label="State of Origin" name="state_of_origin" {...f} />
+          <Field label="LGA" name="lga" {...f} />
+          <Field label="Date of Birth" name="dob" {...f} />
+          <Field label="Place of Birth" name="place_of_birth" {...f} />
+          <Field label="E-Mail" name="email" {...f} />
+          <Field label="GSM Number" name="gsm_number" {...f} />
+          <Field label="Home Address" name="home_address" full {...f} />
+          <Field label="Emergency Contact Name" name="emergency_contact_name" {...f} />
+          <Field label="Emergency Contact GSM" name="emergency_contact_gsm" {...f} />
 
           {error && <p className="md:col-span-2 text-red-500 text-sm">{error}</p>}
 

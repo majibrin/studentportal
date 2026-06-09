@@ -8,7 +8,7 @@ from .views import (
 router = DefaultRouter()
 router.register(r'students', StudentViewSet)
 router.register(r'fees', FeeCategoryViewSet)
-router.register(r'payments', PaymentViewSet)
+router.register(r'payments', PaymentViewSet, basename='payment')
 
 urlpatterns = [
     path('login/', login_view),
